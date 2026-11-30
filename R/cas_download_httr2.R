@@ -25,7 +25,8 @@ cas_download_httr2 <- function(
   url_encode = TRUE,
   flaresolverr = FALSE,
   flaresolverr_live = FALSE,
-  flaresolverr_live_scroll_length = 6,
+  flaresolverr_live_scroll_length = 0,
+  flaresolverr_live_evaluate = NULL,
   flaresolverr_url = "http://localhost:8191/v1",
   flaresolverr_max_timeout = 60,
   create_folder_if_missing = NULL,
@@ -188,9 +189,16 @@ cas_download_httr2 <- function(
             #b$Page$loadEventFired()
             Sys.sleep(5)
 
-            for (i in 1:flaresolverr_live_scroll_length) {
-              b$Runtime$evaluate("window.scrollBy(0, 1500);")
-              Sys.sleep(2)
+            if (flaresolverr_live_scroll_length > 0) {
+              for (i in 1:flaresolverr_live_scroll_length) {
+                b$Runtime$evaluate("window.scrollBy(0, 1500);")
+                Sys.sleep(2)
+              }
+            }
+
+            if (!is.null(flaresolverr_live_evaluate)) {
+              b$Runtime$evaluate(flaresolverr_live_evaluate)
+              Sys.sleep(3)
             }
 
             html_content <- b$Runtime$evaluate(
