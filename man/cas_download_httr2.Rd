@@ -13,10 +13,12 @@ cas_download_httr2(
   wait = 1,
   url_encode = TRUE,
   flaresolverr = FALSE,
+  flaresolverr_url = "http://localhost:8191/v1",
   flaresolverr_live = FALSE,
   flaresolverr_live_scroll_length = 0,
+  flaresolverr_live_scroll_wait_time = 2,
   flaresolverr_live_evaluate = NULL,
-  flaresolverr_url = "http://localhost:8191/v1",
+  flaresolverr_live_evaluate_wait_post = 4,
   flaresolverr_max_timeout = 60,
   create_folder_if_missing = NULL,
   pause_base = 4,
@@ -36,7 +38,8 @@ cas_download_httr2(
 )
 }
 \arguments{
-\item{download_df}{A data frame with four columns: \code{id}, \code{url}, \code{path}, \code{type}.}
+\item{download_df}{A data frame with four columns: \code{id}, \code{url}, \code{path},
+\code{type}.}
 
 \item{index}{Logical, defaults to FALSE. If TRUE, downloaded files will be
 considered \code{index} files. If not, they will be considered \code{contents} files.
@@ -51,6 +54,27 @@ page and the next. Can be increased to reduce server load, or can be set to
 \item{url_encode}{Logical, defaults to \code{TRUE}. If \code{TRUE}, it parses the urls
 with \code{URLencode(repeated=FALSE)} in order to process correctly URLs
 including e.g. spaces or other special characters.}
+
+\item{flaresolverr_url}{Defaults to \verb{http://localhost:8191/v1}, as set by
+default in the "flaresolverr" documentation.}
+
+\item{flaresolverr_live}{Defaults to \code{FALSE}. If \code{TRUE}, it passes the
+cookies retrieved by FlareSolverr to a live \code{chromote} session. See
+following argument for steps that apply to this live session.}
+
+\item{flaresolverr_live_scroll_length}{Defaults to 0. How many times should a
+scroll action be performed.}
+
+\item{flaresolverr_live_scroll_wait_time}{Defaults to 2. How many seconds to
+wait between each scroll action.}
+
+\item{flaresolverr_live_evaluate}{Defaults to \code{NULL}. If given, custom code
+passed for evaluation to \code{chromote} after the scroll action (if enabled)
+have been performed.}
+
+\item{flaresolverr_live_evaluate_wait_post}{Defaults to 4. How many seconds
+to wait after the custom code has been passed for evaluation before
+attempting to retrieve and store the page.}
 
 \item{retry_times}{Defaults to 3. Number of times to retry download in case
 of errors.}
